@@ -65,25 +65,6 @@ make install
 By default, mirage build process will generate a static library. To install mirage in your directory of choice
 specify -CMAKE_INSTALL_PREFIX=path/to/your/directory as a cmake option.
 
-## Docker images
-
-We require [docker](https://docs.docker.com/engine/installation/) and [nvidia-docker](https://github.com/NVIDIA/nvidia-docker/) to run the Mirage [docker images](https://hub.docker.com/r/mlso/mirage).
-
-* First, clone the Mirage gitpub repository to obtain necessary scripts.
-```bash
-git clone --recursive https://www.github.com/mirage-project/mirage
-```
-
-* Second, use the following command to run a Mirage docker image. The default CUDA version is 12.4.
-```bash
-/path-to-mirage/docker/run_docker.sh mlso/mirage
-```
-
-* You are ready to use Mirage now. Try some of our demos to superoptimize DNNs.
-```python
-python demo/demo_group_query_attention_spec_decode.py --checkpoint demo/checkpoint_group_query_attn_spec_decode.json
-```
-
 ## Modal
 
 [Modal](https://modal.com) provides GPUs to try MPK with minimal setup.

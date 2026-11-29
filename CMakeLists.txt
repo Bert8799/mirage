@@ -21,8 +21,6 @@ include_directories(${CMAKE_INCLUDE_PATH})
 include_directories(${CMAKE_BINARY_DIR}) # to include protobuf headeer files
 include_directories("include")
 
-set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_LIST_DIR}/cmake)
-
 #add_subdirectory(deps/cutlass)
 
 set(CMAKE_CUDA_ARCHITECTURES "75;80;86;89;90")
@@ -73,7 +71,7 @@ endif()
 
 #set CUDA
 if (NOT "${USE_CUDA}" STREQUAL "OFF")
-  include(cmake/cuda.cmake)
+  include("${CMAKE_CURRENT_LIST_DIR}/cuda.cmake")
   find_cuda(${USE_CUDA})
   if (CUDA_FOUND)
     list(APPEND MIRAGE_SRCS ${MIRAGE_CUDA_SRCS})
